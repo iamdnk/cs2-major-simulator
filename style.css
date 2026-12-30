@@ -70,7 +70,6 @@ header { text-align: center; margin-bottom: 20px; position: relative; }
 .veto-badge { background: #1e2638; color: #38bdf8; font-size: 10px; font-weight: 700; padding: 3px 6px; border-radius: 3px; letter-spacing: 1px; border: 1px solid #334155; }
 .veto-status-bar { background: #0d1117; border: 1px solid #1e2638; padding: 12px; border-radius: 4px; font-size: 12px; color: #cbd5e1; margin-bottom: 12px; text-align: center; font-weight: 700; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
 
-/* VETO KARTLARI (GECE MAVİSİ) */
 .maps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 6px; }
 .map-card-btn { background: #151b26; border: 1px solid #1f293d; color: #f8fafc; padding: 10px 4px; border-radius: 4px; cursor: pointer; text-align: center; transition: all 0.2s; position: relative; }
 .map-card-btn strong { display: block; font-size: 11px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; color: #38bdf8; }
@@ -116,7 +115,6 @@ header { text-align: center; margin-bottom: 20px; position: relative; }
 .ticker-opp { text-align: right; font-weight: 700; font-size: 11px; word-break: break-word; color: #38bdf8; }
 .ticker-ot { grid-column: 1 / -1; background: #3b0711 !important; color: #fca5a5; font-weight: bold; text-align: center; border-left: none; padding: 6px; }
 
-/* GECE MAVİSİ TEMATİK BUTONLAR (SABİT) */
 .btn-group { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 15px; width: 100%; }
 .btn-action { background: #132742; color: #38bdf8; border: 1px solid #1e3a8a; padding: 10px 16px; border-radius: 4px; font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.15s; width: 100%; max-width: 240px; text-align: center; box-shadow: 0 4px 12px rgba(19, 39, 66, 0.5); }
 .btn-action:hover:not(:disabled) { background: #1d4ed8; color: #ffffff; border-color: #3b82f6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
@@ -137,7 +135,6 @@ header { text-align: center; margin-bottom: 20px; position: relative; }
 @keyframes bracketNodeIn { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
 .bracket-node.simulating { border-color: #38bdf8 !important; box-shadow: 0 0 15px rgba(56, 189, 248, 0.6) !important; transform: scale(1.02); z-index: 10; }
 
-/* Skor değiştiğinde çok kısa ve hafif bir "pop" - round hızı ne olursa olsun rahatsız etmeyecek kadar kısa (180ms) */
 .score-core span.score-pop { animation: scorePop 0.18s ease-out; }
 @keyframes scorePop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
 .b-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; font-size: 11px; gap: 6px; }
@@ -157,7 +154,6 @@ header { text-align: center; margin-bottom: 20px; position: relative; }
 .mt-15 { margin-top: 12px; }
 .hidden { display: none !important; }
 
-/* İNTRO (TÜM CİHAZLAR İÇİN SAĞ/SOL AYRIMI STANDARTLAŞTIRILDI) */
 .intro-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #05070a; backdrop-filter: blur(12px); z-index: 1000; overflow: hidden; }
 .intro-side { position: absolute; top: 0; width: 50%; height: 100%; display: flex; align-items: center; justify-content: center; }
 .intro-left { left: 0; padding-right: 2vw; animation: slideRight 0.8s cubic-bezier(0.1, 0.9, 0.2, 1) forwards; }
@@ -167,8 +163,6 @@ header { text-align: center; margin-bottom: 20px; position: relative; }
 
 @keyframes slashStrike { 0% { transform: translate(-50%, -50%) scaleY(0); opacity: 0; } 50% { transform: translate(-50%, -50%) scaleY(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scaleY(1); opacity: 0.8; box-shadow: 0 0 40px var(--team-color, #fff); } }
 
-/* ÇARPIŞMA ANI: eskiden tüm ekranı (blur'lu haliyle) sarsıyorduk, bu bazı tarayıcılarda takılmaya (jank) sebep oluyordu.
-   Artık ekranı sarsmıyoruz; onun yerine kısa bir beyaz flaş + isimlerde/slash'ta hafif bir "punch" (büyüyüp geri dönme) var. Daha modern ve pürüzsüz. */
 .intro-flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 62%); opacity: 0; pointer-events: none; z-index: 15; }
 .intro-overlay.clash-impact .intro-flash { animation: introFlashPulse 0.5s ease-out forwards; }
 @keyframes introFlashPulse { 0% { opacity: 0; } 18% { opacity: 0.9; } 100% { opacity: 0; } }
@@ -186,6 +180,114 @@ header { text-align: center; margin-bottom: 20px; position: relative; }
 .confetti { position: absolute; width: 8px; height: 16px; background: #eab308; opacity: 0; animation: fall 3s linear infinite; }
 @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
 
+/* REHBER BUTONU VE MODALI */
+.guide-trigger-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #132742;
+    color: #38bdf8;
+    border: 1px solid #1e3a8a;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.guide-trigger-btn:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    border-color: #3b82f6;
+}
+
+.guide-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(5, 7, 10, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 15px;
+}
+.guide-modal {
+    background: #111620;
+    border: 1px solid #1f293d;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+}
+.guide-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 1px solid #1f293d;
+    background: #0d1117;
+    border-radius: 8px 8px 0 0;
+}
+.guide-modal-header h2 {
+    font-size: 14px;
+    font-weight: 900;
+    color: #38bdf8;
+    letter-spacing: 1px;
+}
+.guide-close-btn {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.guide-close-btn:hover {
+    color: #f8fafc;
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+}
+.guide-modal-content {
+    padding: 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.guide-section h3 {
+    font-size: 12px;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 6px;
+    border-left: 3px solid #38bdf8;
+    padding-left: 8px;
+}
+.guide-section p, .guide-section li {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+.guide-section ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+}
+.guide-section strong {
+    color: #38bdf8;
+}
+
 @media (max-width: 768px) {
     body { padding: 10px 5px; }
     .pots-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -201,4 +303,5 @@ header { text-align: center; margin-bottom: 20px; position: relative; }
     .scoreboard-grid { flex-direction: column; gap: 10px; }
     .ticker-row { grid-template-columns: 1fr; text-align: center; gap: 4px; }
     .ticker-event, .ticker-opp { text-align: center; }
+    .guide-trigger-btn { position: static; margin-top: 10px; }
 }
