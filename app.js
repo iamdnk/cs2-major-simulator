@@ -1025,3 +1025,21 @@ function openModal(title, desc, btnText, callback, secBtnTest = null, secCallbac
 function closeModal() { dom.bannerModal.classList.add("hidden"); dom.regularSummary.classList.remove("hidden"); dom.summaryView.classList.add("hidden"); }
 
 if (!tryResumeSavedTournament()) { initApp(); }
+// Rehber Modal Kontrolleri
+const guideOpenBtn = document.getElementById("guide-open-btn");
+const guideCloseBtn = document.getElementById("guide-close-btn");
+const guideModalOverlay = document.getElementById("guide-modal-overlay");
+
+if (guideOpenBtn && guideCloseBtn && guideModalOverlay) {
+    guideOpenBtn.addEventListener("click", () => {
+        guideModalOverlay.classList.remove("hidden");
+    });
+    guideCloseBtn.addEventListener("click", () => {
+        guideModalOverlay.classList.add("hidden");
+    });
+    guideModalOverlay.addEventListener("click", (e) => {
+        if (e.target === guideModalOverlay) {
+            guideModalOverlay.classList.add("hidden");
+        }
+    });
+}
