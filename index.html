@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CS2 Major Championship</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
     <div id="confetti-container"></div>
@@ -14,6 +14,7 @@
         <header>
             <h1 class="major-logo">CS2 MAJOR CHAMPIONSHIP</h1>
             <p id="stage-subtitle" class="stage-tag">AŞAMA SEÇİMİ</p>
+            <button id="guide-open-btn" class="guide-trigger-btn">NASIL OYNANIR?</button>
         </header>
 
         <!-- EKRAN 1: TAKIM SEÇİMİ -->
@@ -215,6 +216,61 @@
             </div>
         </div>
     </div>
-    <script src="app.js?v=22"></script>
+
+    <!-- REHBER MODALI -->
+    <div id="guide-modal-overlay" class="guide-overlay hidden">
+        <div class="guide-modal">
+            <div class="guide-modal-header">
+                <h2>TURNUVA VE SİMÜLASYON REHBERİ</h2>
+                <button id="guide-close-btn" class="guide-close-btn">KAPAT</button>
+            </div>
+            <div class="guide-modal-content">
+                <div class="guide-section">
+                    <h3>1. Turnuva Aşamaları ve Takım Seçimi</h3>
+                    <ul>
+                        <li><strong>Legends (8 Takım):</strong> Doğrudan 2. aşama olan Legends Stage'den başlar.</li>
+                        <li><strong>Challengers &amp; Contenders (16 Takım):</strong> 1. aşama olan Opening Stage'den başlar.</li>
+                        <li><strong>Swiss Formatı:</strong> 3 galibiyete ulaşan bir üst aşamaya yükselir, 3 mağlubiyet alan elenir. Sistem, aynı iki takımın tekrar eşleşmesini engellemeye çalışır.</li>
+                        <li><strong>Play-off:</strong> Son 8 takım çeyrek finalden itibaren <strong>BO3 (3 maçlık seri)</strong> formatında tek elemeli ağaca girer.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-section">
+                    <h3>2. Harita Veto Sistemi</h3>
+                    <p>Maç öncesi her harita kartının altında takımların o haritadaki tahmini kazanma yüzdesi yer alır. İlk hamleyi her zaman rakip takım yapar.</p>
+                    <ul>
+                        <li><strong>BO1 (Grup Maçları):</strong> Sırayla harita yasaklanır (Ban). Sona kalan tek harita oynanır.</li>
+                        <li><strong>BO3 (Play-off Serileri):</strong> Sırasıyla Rakip Ban, Sen Ban, Rakip Seçim (1. Harita), Sen Seçim (2. Harita), Rakip Ban, Sen Ban. Kalan son harita <strong>Decider (3. Harita)</strong> olur.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-section">
+                    <h3>3. Kazanma Olasılığı ve Dinamik Reyting</h3>
+                    <ul>
+                        <li><strong>Dinamik Kadro Gücü:</strong> Takım reytingi sabit değildir; her turnuva başında oyunculara rollerine ve günlük formlarına göre (-3 / +3 varyans) puan verilir. Takım gücü bu ortalamadan üretilir.</li>
+                        <li><strong>Harita Avantajı:</strong> Kazanma şansı hesaplanırken takım reytingi <strong>%35</strong>, o haritadaki performans puanı <strong>%65</strong> etkilidir.</li>
+                        <li><strong>Ekonomi Etkisi:</strong> Takımlar paralarına göre Full Buy, Force Buy veya Eco yapar. Eco (%72) ve Force Buy (%87) durumlarında raund kazanma şansı düşer. 12-12 beraberlikte maç <strong>MR3 Uzatmalara</strong> gider.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-section">
+                    <h3>4. Oyuncu Rolleri ve Teknik Sorunlar</h3>
+                    <ul>
+                        <li><strong>STAR:</strong> En yüksek skor (kill) potansiyeline sahip oyuncudur.</li>
+                        <li><strong>AWP:</strong> İlk 4 raund (tabanca/ekonomi dönemi) daha sakin kalır, 5. raunddan sonra etkinliği belirgin şekilde artar.</li>
+                        <li><strong>IGL:</strong> Takımı yöneten kaptandır, skor katkısı diğer rollere göre daha düşüktür.</li>
+                        <li><strong>Teknik Aksaklık:</strong> Maç başına en fazla bir kez, rastgele bir oyuncunun bağlantısında veya bilgisayarında sorun çıkabilir ve 2 raund boyunca performansı düşebilir.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-section">
+                    <h3>5. Otomatik Kayıt</h3>
+                    <p>Turnuva ilerlemen tarayıcı hafızasına otomatik kaydedilir. Canlı bir maçın ortasında sayfayı kapatsan bile tekrar açtığında o maçın veto ekranından devam edebilirsin.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=23"></script>
 </body>
 </html>
